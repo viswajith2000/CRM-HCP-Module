@@ -1,0 +1,26 @@
+# Assignment brief (local only)
+Assessment_round1.txt
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Environment secrets
+.env
+backend/.env
+
+# Node
+node_modules/
+frontend/dist/
+npm-debug.log*
+
+# Editor / OS
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+.DS_Store
