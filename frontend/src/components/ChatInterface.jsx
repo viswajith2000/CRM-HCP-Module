@@ -2,6 +2,15 @@ import { useEffect, useRef, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { sendMessage } from '../store/chatSlice'
 
+const AGENT_TOOLS = [
+  { name: 'search_hcps', icon: '🔍', label: 'Search HCPs' },
+  { name: 'log_interaction', icon: '📝', label: 'Log Interaction' },
+  { name: 'edit_interaction', icon: '✏️', label: 'Edit Interaction' },
+  { name: 'get_interaction_history', icon: '📚', label: 'History' },
+  { name: 'schedule_follow_up', icon: '📅', label: 'Follow-up' },
+  { name: 'get_crm_stats', icon: '📊', label: 'CRM Stats' },
+]
+
 const SUGGESTIONS = [
   'Met Dr. Asha Menon today, discussed CardioPlus. She was very positive, wants trial data. Follow up next week.',
   'Show my last 5 interactions',
@@ -27,8 +36,27 @@ export default function ChatInterface() {
     setInput('')
   }
 
+  // Every tool the agent has invoked so far in this session (for the tools panel)
+  const usedTools = new Set(messages.flatMap((m) => m.tools || []))
+
   return (
     <div className="chat">
+      <div className="agent-tools">
+        <span className="agent-tools-title">🤖 LangGraph Agent · 6 tools</span>
+        <div className="agent-tools-list">
+          {AGENT_TOOLS.map((t) => (
+            <span
+              key={t.name}
+              className={`agent-tool ${usedTools.has(t.name) ? 'used' : ''}`}
+              title={t.name}
+            >
+              {t.icon} {t.label}
+              {usedTools.has(t.name) && <span className="tick">✓</span>}
+            </span>
+          ))}
+        </div>
+      </div>
+
       <div className="chat-messages">
         {messages.map((m, i) => (
           <div key={i} className={`bubble-row ${m.role}`}>
